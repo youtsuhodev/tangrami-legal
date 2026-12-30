@@ -6,7 +6,7 @@ This policy explains what data Tangrami, a Discord bot run by youtsuhodev ("we")
 
 ## In short
 
-Tangrami saves the settings that a server's administrators choose, and nothing else. It does not read or save messages.
+Tangrami saves the settings that a server's administrators choose. If they turn on moderation, it also saves a record of each sanction. It does not read or save what messages say.
 
 ## Data Tangrami handles today
 
@@ -20,7 +20,26 @@ Tangrami saves these settings in a database, for each server that sets it up:
 
 It uses them only to run the bot the way the server's administrators asked. They are kept while Tangrami is in the server, and deleted when it is removed. If the bot is offline at that moment, they may stay until you ask us to delete them, using the contact below.
 
-Tangrami's technical log records the bot's own name, the number of servers it is in and any connection errors.
+### Moderation
+
+Moderation is off until a server's administrators turn it on. When moderators warn, time out, kick or ban someone with Tangrami, it saves a case:
+
+- the server's ID and the case number
+- the IDs of the person sanctioned and of the moderator
+- the type of sanction, the reason the moderator wrote, and the dates it started, ends or was lifted
+- the IDs of the Discord messages that show the case and its proof
+
+We use cases to show moderators a member's history and to end temporary bans on time. Moderators on that server can see them. Tangrami can also send the person a direct message with the sanction and its reason.
+
+If a moderator adds a file as proof, Tangrami posts it in the channel the server chose for cases. We do not keep a copy: the file stays on Discord until that message is deleted. If Discord flags the file as explicit, gore or self-harm content, Tangrami deletes the message.
+
+Cases are deleted automatically after one year. Each server can choose 90 days, 180 days, one year or two years instead. A temporary sanction still in force is kept until it ends. An administrator can erase a case earlier, which also deletes its messages, and all of a server's cases are deleted when Tangrami is removed from it, with the same limit as for settings above. Messages already posted on Discord stay there until someone deletes them.
+
+While Tangrami is in a server, Discord tells it that messages were posted, by whom and when, but not what they say, unless a message mentions Tangrami. It keeps this in memory for a short time and does not save it. It uses it to check the proof it posted and to delete messages when a moderator asks.
+
+AutoMod rules are saved by Discord, not by Tangrami.
+
+Tangrami's technical log records the bot's own name, the number of servers it is in and any connection errors. An error can include the IDs and the text of the request that failed, such as the reason for a sanction.
 
 ## What Tangrami does not do
 
@@ -34,7 +53,7 @@ Tangrami runs on Discord, which handles your data under the [Discord Privacy Pol
 
 ## Future features
 
-Some planned features, such as moderation or levels, will need to save more data. Before such a feature goes live, we will update this page to say what is saved, why, for how long and how to delete it.
+Some planned features, such as levels, will need to save more data. Before such a feature goes live, we will update this page to say what is saved, why, for how long and how to delete it.
 
 ## Your choices and rights
 
